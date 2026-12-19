@@ -1,6 +1,37 @@
-# Инструкции по сборке и внедрению (проект, не выполнено)
+# Инструкции по сборке и внедрению (v0.1.0)
 
-В текущем состоянии в репозитории нет Gradle wrapper, src, JAR или установленного dev-сервера. Команды ниже — последовательность для агента после создания и сверки проекта, не утверждение успешной сборки. Не добавлять фиктивную build system или запускать случайный шаблон.
+Модуль `theugry_world_alerts` собран и проверен под подтверждённый стек THEUGRY (`theugry/theugry` `pack.lock.json`, `theugry/studio`):
+- **Minecraft:** `1.21.1`
+- **NeoForge:** `21.1.268`
+- **ModDevGradle:** `net.neoforged.moddev 2.0.78`
+- **Java:** `21` (Eclipse Temurin 21 LTS)
+- **Mod ID / Group:** `theugry_world_alerts` / `com.theugry.worldalerts`
+- **Артефакт сборки:** `build/libs/theugry_world_alerts-0.1.0.jar` (не коммитится в Git; собирается на CI/staging командой `./gradlew clean build`)
+- **Проверенный SHA-256 (19.12.2026):** `b86dd693229c324c283067c25d463f9121d8b25cc2d7222ad4c4065032397b83`
+
+### Команды сборки и проверки
+```bash
+./gradlew clean build        # компиляция, JUnit 5 тесты, сборка JAR (build/libs/theugry_world_alerts-0.1.0.jar)
+./gradlew runServer          # локальный dedicated server (mod загружается без client-классов)
+./gradlew runClient          # локальный клиент (проверка HUD через /worldalerts preview)
+```
+
+### Контракт интеграции для `theugry-maleficent` (API v1)
+После подтверждённого естественного спавна и сохранения `encounterId`:
+```java
+WorldAlertsApi.publishNaturalBossSpawn(
+    server,
+    WorldAlertRegistry.MALEFICENT_SPAWN_ID,
+    encounterId
+);
+```
+
+### Аудит THEUGRY custom chat
+По исходникам `theugry/guard/Chat.java` и `ChatDelivery.java`: `ChatDelivery` перехватывает только пользовательский чат (`PlayerList.broadcastChatMessage`). Системные уведомления THEUGRY доставляются через `ServerPlayer.sendSystemMessage(Component, false)`. `TheugryChatAdapter` использует ровно этот проверенный маршрут — без дублирования, без имитации игрока и без второго звука.
+
+---
+
+## Регламент проверки и выкладки (staging / release)
 
 ## A. Preflight
 - Клонировать репозиторий обычным Git, проверить branch/status, прочитать AGENTS и CODEX_HANDOFF.

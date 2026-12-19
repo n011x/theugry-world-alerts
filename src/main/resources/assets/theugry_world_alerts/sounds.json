@@ -1,0 +1,11 @@
+{
+  "boss_awaken": {
+    "subtitle": "subtitles.theugry_world_alerts.boss_awaken",
+    "sounds": [
+      {
+        "name": "theugry_world_alerts:boss_awaken",
+        "stream": false
+      }
+    ]
+  }
+}
