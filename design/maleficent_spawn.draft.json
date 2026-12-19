@@ -1,0 +1,31 @@
+{
+  "status": "design_only",
+  "eventType": "theugry_world_alerts:maleficent_spawn",
+  "producer": "theugry_maleficent",
+  "trigger": "confirmed_natural_spawn",
+  "audience": "all_online_compatible_players_all_dimensions",
+  "includeCoordinates": false,
+  "noReplayOnJoin": true,
+  "devSpawnSilent": true,
+  "ui": {
+    "anchorX": 0.5,
+    "anchorY": 0.4,
+    "fadeInSeconds": 0.6,
+    "holdSeconds": 4,
+    "fadeOutSeconds": 1,
+    "titleKey": "event.theugry_world_alerts.maleficent_spawn.title",
+    "subtitleKey": "event.theugry_world_alerts.maleficent_spawn.subtitle"
+  },
+  "audio": {
+    "asset": "sounds/maleficent_spawn.ogg",
+    "durationSeconds": 2.5,
+    "defaultGain": 0.35,
+    "nonPositional": true
+  },
+  "dedup": {
+    "stableEncounterId": true,
+    "clientQueueMax": 3,
+    "ttlSeconds": 10,
+    "menuDeferMaxSeconds": 8
+  }
+}
