@@ -20,3 +20,5 @@ src/main/java/.../worldalerts/{registry,server,api,network,config,client/{hud,au
 src/main/resources/assets/theugry_world_alerts/{lang, textures/gui, sounds, sounds.json}
 design/ is NOT runtime assets. Theme catalog allowlist, no remote assets or scripting. Local language keys, bounded dimensions/title width, title and subtitle.
 Client preference persists, master volume respected, sound channel selected with music mod compatibility. Standard vanilla GUI scale. No keys/critical data or release artifact inside repo. No implementation yet.
+## v0.2 visual catalog
+Профиль boss spawn содержит уникальный локальный icon key и локализованные строки; все boss spawn profiles используют один shared cue boss_awaken. HUD renderer раскрывает/сворачивает rounded translucent clip по нормализованному времени, текст и icon неизменного размера; reduced motion fade-only. Никаких новых сетевых полей, звукового файла в payload или отдельных звуков на каждого босса.

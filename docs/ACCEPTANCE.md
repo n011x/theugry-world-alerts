@@ -6,3 +6,4 @@
 - Sound exactly once, quiet, no jumpscare, master/category/client mute respected; works on laptop speakers and headphone mix; reduced motion. Test without/with Iris & existing THEUGRY music. 
 - Dedicated server starts without client classes; boss without optional alerts runs; paired profile sends correctly, unsupported/mismatched client behavior documented. No new world data in packets.
 - Staging only; release artifacts and rollback per common. Test preview access denied normal player; operator preview scoped unless explicitly permitted.
+- При добавлении второго тестового профиля обе карточки используют один общий SFX, но разные локальные иконки; при любом GUI scale текст не растягивается, контейнер симметрично раскрывается/сворачивается ровно 0.6/4/1 s. Reduced motion fade-only. Проверка прозрачности, контраста и читаемости 16–32px icon.

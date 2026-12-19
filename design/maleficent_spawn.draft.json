@@ -14,13 +14,17 @@
     "holdSeconds": 4,
     "fadeOutSeconds": 1,
     "titleKey": "event.theugry_world_alerts.maleficent_spawn.title",
-    "subtitleKey": "event.theugry_world_alerts.maleficent_spawn.subtitle"
+    "subtitleKey": "event.theugry_world_alerts.maleficent_spawn.subtitle",
+    "icon": "textures/gui/bosses/maleficent.png",
+    "motion": "center_horizontal_unfold",
+    "reducedMotion": "fade_only"
   },
   "audio": {
-    "asset": "sounds/maleficent_spawn.ogg",
+    "asset": "sounds/boss_awaken.ogg",
     "durationSeconds": 2.5,
     "defaultGain": 0.35,
-    "nonPositional": true
+    "nonPositional": true,
+    "sharedAcrossBosses": true
   },
   "dedup": {
     "stableEncounterId": true,
