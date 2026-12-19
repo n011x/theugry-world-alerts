@@ -9,7 +9,7 @@
   "devSpawnSilent": true,
   "ui": {
     "anchorX": 0.5,
-    "anchorY": 0.4,
+    "anchorY": 0.16,
     "fadeInSeconds": 0.6,
     "holdSeconds": 4,
     "fadeOutSeconds": 1,
@@ -17,7 +17,16 @@
     "subtitleKey": "event.theugry_world_alerts.maleficent_spawn.subtitle",
     "icon": "textures/gui/bosses/maleficent.png",
     "motion": "center_horizontal_unfold",
-    "reducedMotion": "fade_only"
+    "reducedMotion": "fade_only",
+    "targetWidthFraction": [
+      0.26,
+      0.3
+    ],
+    "targetHeightFraction": [
+      0.07,
+      0.09
+    ],
+    "responsiveMaxWidthFraction": 0.38
   },
   "audio": {
     "asset": "sounds/boss_awaken.ogg",
@@ -31,5 +40,15 @@
     "clientQueueMax": 3,
     "ttlSeconds": 10,
     "menuDeferMaxSeconds": 8
+  },
+  "chat": {
+    "enabled": true,
+    "delivery": "existing_theugry_chat_verified_system_event_adapter",
+    "messageKey": "event.theugry_world_alerts.maleficent_spawn.chat",
+    "onePerEvent": true,
+    "serverAuthoritative": true,
+    "includeCoordinates": false,
+    "compatibility": "pending_actual_chat_audit",
+    "fallback": "only_if_verified_single_route"
   }
 }
