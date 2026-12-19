@@ -1,3 +1,7 @@
+# История Flow-промптов (архив v0.3)
+
+**НЕ использовать значения расположения/размеров ниже как текущую спецификацию.** Финальные медиа v0.4 уже согласованы, дополнительные концепт-видео не нужны. См. [APPROVED_SPEC](APPROVED_SPEC.md) и [референсы](../art/references/README.md). Содержимое ниже сохранено как история итераций.
+
 # Google Flow — current UI/video reference v0.3
 ## Important feedback on first generated video
 First clip reference 8.04s, 1280×720/24fps. At 0s current panel is about half the screen wide and already present; around 1s collapsed shape sits across crosshair; at 2–3s full panel sits at screen center. Revise: locked upper-center at 16% viewport height, ~half previous width and height, no frame-zero overlay, no movement toward crosshair. Preserve identity, rounded translucent styling, icon, colors, sound intent. Chat must be one localized server event message, not copied fiction or repeated line. Screenshot reference [original](../art/references/notification-flow-v1.webp) only, not a runtime asset. Original video retained by Ivan in Flow/Library; not committed as executable or audio.

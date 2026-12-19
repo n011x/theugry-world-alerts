@@ -1,26 +1,25 @@
 # THEUGRY World Alerts
-Статус: проектная спецификация v0.1. Кода/JAR/звука ещё нет.
-Независимый NeoForge мод для атмосферных глобальных оповещений о фактических событиях мира. Первый producer — [Малифисента](https://github.com/n011x/theugry-maleficent), первое событие — её естественное появление. Не менеджер спавна и не мод чата. Для DEVELOPMENT предусмотрен только операторский preview без создания босса.
-Target: Minecraft Java 1.21.1, NeoForge 21.1.268, Java 21, клиент и выделенный сервер. Sodium/Iris совместимость; не требует GeckoLib. Фактический манифест THEUGRY сверить до кода.
 
-## Уведомление
-«Малифисента пробудилась»
-«Искажение пространства в магическом лесу.»
-В верхней части экрана по горизонтальному центру, компактный размер ~26–30% ширины, мягкий фиолетово-серебряный акцент, полупрозрачный округлый контейнер (раскрытие 0.6s / показ 4s / сворачивание 1s), уникальная арканная иконка босса и единый тихий низкочастотный синтовый сигнал для всех боссов. Один раз на фактическое естественное появление, всем онлайн-игрокам; координаты не передавать. Одновременно одна системная строка в действующем THEUGRY чате, совместимость ещё проверить по реальному модулю. Предложенная формулировка и тайминги — draft.
+Статус: **v0.4-design — визуальный референс согласован Иваном 19.12.2026; реализация, сборка JAR и интеграционные тесты ещё не выполнены.**
 
-## Документы
-- [RULES / AGENTS](AGENTS.md)
-- [PRODUCT](docs/PRODUCT.md)
-- [Research](docs/RESEARCH.md)
-- [Architecture / protocol](docs/ARCHITECTURE.md)
-- [HUD / audio](docs/ART_AUDIO.md)
-- [Google Flow prompts](docs/FLOW_PROMPTS.md)
-- [Integration](docs/INTEGRATION.md)
-- [Acceptance](docs/ACCEPTANCE.md)
-- [Roadmap / task](ROADMAP.md)
-- [Draft event profile](design/maleficent_spawn.draft.json)
-- [Codex handoff](CODEX_HANDOFF.md)
+Независимый мод атмосферных мировых оповещений для RPG-экосистемы THEUGRY. Когда мировой босс действительно пробуждается, игрок видит компактный анимированный HUD-баннер, слышит узнаваемый магический сигнал и получает одну системную строку в существующем чате. Не отвлекает от боя, не блокирует обзор и помогает игрокам вовремя объединиться для PvE. Первый профиль — естественное появление Малифисенты; следующие боссы получают свои пиктограммы, но используют общий стиль и звук.
 
-Источник правды для THEUGRY — GitLab common, studio, основной проект; репо отдельный, не производственный деплой.
+![Утверждённый статичный HUD](art/references/world-alert-approved.webp)
 
-[Первый UI reference](art/references/notification-flow-v1.webp) — крупный дизайн до правок, не целевой размер. [Flow prompt v0.3](docs/FLOW_PROMPTS.md) — уменьшение и верхний anchor.
+**[Финальный видео-референс (MP4, 8 с, со звуком)](art/references/world-alert-approved.mp4)** · [Приоритет референсов и контрольные точки](art/references/README.md)
+
+## Начало работы с агентом
+
+1. Прочитай [AGENTS.md](AGENTS.md) и [CODEX_HANDOFF.md](CODEX_HANDOFF.md) — самодостаточное задание.
+2. Изучи [финальную спецификацию v0.4](docs/APPROVED_SPEC.md), [архитектуру](docs/ARCHITECTURE.md), [интеграцию](docs/INTEGRATION.md), [HUD и звук](docs/ART_AUDIO.md).
+3. Сверь фактический стек сервера, манифест и THEUGRY custom chat. Используй [инструкции сборки](docs/BUILD.md), [критерии готовности](docs/ACCEPTANCE.md) и [roadmap](ROADMAP.md).
+4. Реализуй мод и проверь локально/на staging; рабочую инфраструктуру не меняй без разрешения.
+
+## Scope
+
+- Первый producer: [THEUGRY Maleficent](https://github.com/n011x/theugry-maleficent), при доступе к нему; его жизненный цикл не принадлежит World Alerts.
+- Стек по имеющейся документации: Minecraft Java 1.21.1, NeoForge 21.1.268, Java 21, клиент + dedicated server; Sodium/Iris. Сверить с действующим манифестом перед кодом. GeckoLib не требуется для HUD.
+- Один подтверждённый естественный spawn → один event ID → один HUD, один общий SFX, одна системная строка на получателя. Без координат, повторов при reload/reconnect, новых функций спавна и замены чата.
+- Материалы art/references — демонстрационные, не runtime. Готовые PNG/OGG и mod JAR ещё надо подготовить; новые концепт-генерации не обязательны.
+
+Дополнительно: [продукт](docs/PRODUCT.md) · [исследование](docs/RESEARCH.md) · [история Flow-промптов](docs/FLOW_PROMPTS.md) · [дизайн-профиль JSON](design/maleficent_spawn.draft.json) · [changelog](CHANGELOG.md).

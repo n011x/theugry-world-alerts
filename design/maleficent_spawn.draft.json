@@ -9,7 +9,6 @@
   "devSpawnSilent": true,
   "ui": {
     "anchorX": 0.5,
-    "anchorY": 0.16,
     "fadeInSeconds": 0.6,
     "holdSeconds": 4,
     "fadeOutSeconds": 1,
@@ -19,14 +18,23 @@
     "motion": "center_horizontal_unfold",
     "reducedMotion": "fade_only",
     "targetWidthFraction": [
-      0.26,
-      0.3
+      0.38,
+      0.4
     ],
     "targetHeightFraction": [
-      0.07,
-      0.09
+      0.1,
+      0.11
     ],
-    "responsiveMaxWidthFraction": 0.38
+    "responsiveMaxWidthFraction": 0.45,
+    "anchorYMode": "top_inset_safe_area",
+    "topInsetFraction": [
+      0.025,
+      0.04
+    ],
+    "singleVisiblePanel": true,
+    "referenceLayout": "art/references/world-alert-approved.webp",
+    "referenceMotion": "art/references/world-alert-approved.mp4",
+    "subtitleRu": "В магическом лесу ощущается искажение пространства."
   },
   "audio": {
     "asset": "sounds/boss_awaken.ogg",

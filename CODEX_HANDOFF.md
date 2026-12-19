@@ -1,4 +1,23 @@
-# Codex handoff (implementation not started)
-Read AGENTS.md, PRODUCT, RESEARCH, ARCHITECTURE, ART_AUDIO, INTEGRATION, ACCEPTANCE and sibling boss repo. Verify actual 1.21.1/NeoForge 21.1.268/Java 21 from THEUGRY manifests, inspect common/AGENTS.md & RELEASE_METHODOLOGY.md. Study specific HowToGuide MIT branch/LICENSE, prefer minimal pattern adaptation, preserve license notice if copied; do not adopt whole heavy dependency blindly. Read actual networking/rendering/sound API. Write short decision.
-Create independent NeoForge mod in this repo after user approves implementation. Start plain one-profile HUD and original sound placeholder flagged dev, preview operator-authorized, then versioned server-authoritative payload. Implement safe optional producer API, natural spawn dedup and tests. No hardcoding entity class or generic EntityJoin event, no actual boss spawn logic, no duplicate alerts. Use no unverified APIs. Integrate in sibling repo after contract is ready; no direct SSH, no prod. Build and verify dedicated/client; return changed files, attribution, exact staging steps and what remains.
- v0.3: before code audit actual custom chat module and API in THEUGRY, document compatibility route (no browser; use MCP/team access). Add exactly one server-generated system chat message fanout from same event ID (no chat polling, no duplicate vanilla fallback or second sound). Test actual chat + HUD + SFX and muted/hidden/reload cases. Compact fixed upper anchor X.5 Y.16, target width 26–30%, responsive accessibility, no crosshair obstruction. See current Flow prompts and acceptance. 
+# CODEX HANDOFF — THEUGRY World Alerts v0.4
+
+## Самодостаточный промпт агенту
+Ты — Minecraft Java/NeoForge разработчик проекта THEUGRY. Реализуй независимый мод мировых оповещений на основе утверждённого дизайна в этом репозитории. Начинай с изучения файлов, не с генерации нового дизайна. Репозиторий содержит всю постановку и два медиа; пользователь не обязан прикреплять их заново.
+
+### Сначала прочитать
+1. AGENTS.md, README.md, docs/APPROVED_SPEC.md (источник приоритета), docs/PRODUCT.md.
+2. docs/ARCHITECTURE.md, docs/INTEGRATION.md, docs/ART_AUDIO.md, docs/BUILD.md, docs/ACCEPTANCE.md, ROADMAP.md; design/maleficent_spawn.draft.json — design only.
+3. art/references/world-alert-approved.webp и art/references/world-alert-approved.mp4 (воспроизвести видео, включая звук, изучить начало, hold и закрытие; статичный кадр определяет финальную графику). art/references/README.md фиксирует приоритет и различия. Старые медиа — архив, не эталон.
+4. При имеющемся доступе — действующие THEUGRY common/AGENTS.md, RELEASE_METHODOLOGY.md, манифест клиента/сервера, реальный custom chat, sibling theugry-maleficent и его lifecycle. Не публикуй их содержимое и не копируй секреты. При отсутствии доступа задокументируй конкретный недостающий репозиторий/контракт; не выдумывай API.
+
+### Сделать
+- Сверить Minecraft/NeoForge/Java и реальные mappings/API. Сейчас в проекте указано 1.21.1 / 21.1.268 / Java 21, не принимать без проверки действующего стека. Использовать его существующий паттерн сборки и namespace; изучить лицензии перед повторным использованием HowToGuide или другого кода.
+- Создать минимальный независимый мод, client-side HUD + shared SFX, server-side registry и безопасный operator preview, не создающий босса. Сделать пиктограмму/рамку (или render code), подготовить clean OGG, ru/en localization. Не включать в JAR MP4 и WEBP. Совпадение с референсом проверять на живом скриншоте и видеозаписи.
+- Привязать реальный producer hook после подтверждённого естественного spawn, с устойчивым encounterId/eventId и дедупом до доставки. Версионированный bounded S2C payload; никаких client-authorized broadcast, per-tick scans, чата как источника события. Один HUD, одна аудио-атака, один system chat line на получателя. Один видимый баннер, очередь ограничена; повторные события не продлевают текущий баннер. Перед интеграцией в sibling repo установить контракт и получить нужное разрешение по правилам команды.
+- Проверить существующий THEUGRY custom chat; подключить ровно один разрешённый server-side способ доставки. Не перерисовывать чат или копировать из ролика его артефакты. Не обещать готовую chat-интеграцию, пока actual client+server не проверены.
+- Учитывать GUI scale, safe zones, other HUD layers, resource reload, disconnect, muted/hidden/reduced-motion preferences; dedicated server не загружает client classes. Использовать нативные API и существующие зависимости; не тянуть тяжёлый framework ради одного баннера.
+- Сборка и проверки по BUILD/ACCEPTANCE. Доставить исходный код, JAR только после успешной сборки, release notes, фактически выполненные проверки, источники/лицензии, точные команды и список оставшихся блокеров. Staging only; не делать production deploy или прямой SSH. Не расширять scope.
+
+### Результат работы
+Рабочий независимый мод и Git diff с понятной структурой. В отчёте: подтверждённые версии, пути к модулям и ассетам, серверный триггер/дедуп, chat route, команды build/run, результаты критериев (pass/fail/not run), artifact SHA-256, rollback. Если критичный доступ отсутствует — завершить локальную часть без фиктивной интеграции и назвать блокер. Не ограничиваться красивым макетом, не выдавать сгенерированное видео за runtime.
+
+Команда пользователю для передачи: «Открой этот репозиторий и выполни CODEX_HANDOFF.md. Перед реализацией прочитай AGENTS.md и актуальную спецификацию v0.4, используй оба вложенных медиа. Проверь точный стек и не трогай production».
